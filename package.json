@@ -2,6 +2,7 @@
   "name": "economie-organique.fr",
   "private": true,
   "scripts": {
+    "test": "node --test \"tools/**/*.test.mjs\"",
     "buildSite": "node tools/build-site.mjs",
     "pushToGithub": "node tools/push-to-github.mjs"
   }
