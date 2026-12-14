@@ -44,22 +44,28 @@ python3 -m pelican --autoreload --listen
 The site is manually copied to the `OrganicEconomy.github.io` repo (a sibling
 folder) — there is no CI. Requires Node.js.
 
-1. Build the webapp (in `organic-webapp`) :
-   ```
-   npm run build
-   ```
-2. Copy the build into `content/app/` and regenerate the site with the
-   production config :
+The webapp is not part of this site: it lives in `OrganicEconomy.github.io/app/`
+and is published from `organic-webapp` with `npm run deploy`. Copying the site
+keeps `app/` untouched.
+
+1. Regenerate the site with the production config :
    ```
    npm run buildSite
    ```
-3. Copy `output/` into `OrganicEconomy.github.io` (nothing is committed —
+2. Copy `output/` into `OrganicEconomy.github.io` (nothing is committed —
    review the diff it prints) :
    ```
    npm run pushToGithub
    ```
-4. In `OrganicEconomy.github.io`, review, commit and push.
+3. In `OrganicEconomy.github.io`, review, commit and push.
 
-Both `buildSite` and `pushToGithub` replace the destination folder's content
-to exactly match the source (deleting anything no longer there), instead of
-only adding/overwriting — see `tools/replace-dir-contents.mjs`.
+`pushToGithub` replaces the destination folder's content to exactly match
+`output/` (deleting anything no longer there), instead of only
+adding/overwriting — see `tools/replace-dir-contents.mjs`. `.git`, `CNAME`,
+`LICENSE`, `README.md` and `app` are kept.
+
+## Tests
+
+```
+npm test
+```
