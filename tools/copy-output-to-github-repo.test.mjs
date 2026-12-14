@@ -72,4 +72,15 @@ describe('copyOutputToGithubRepo', () => {
       assert.equal(readFileSync(join(githubRepoDir, name), 'utf8'), content);
     }
   });
+
+  it('should refuse to copy when the github repository folder does not exist', () => {
+    const missingGithubRepoDir = join(workDir, 'not-cloned');
+    writeFiles(outputDir, { 'index.html': 'new site' });
+
+    assert.throws(
+      () => copyOutputToGithubRepo({ outputDir, githubRepoDir: missingGithubRepoDir }),
+      /not-cloned/,
+    );
+    assert.ok(!existsSync(missingGithubRepoDir));
+  });
 });
